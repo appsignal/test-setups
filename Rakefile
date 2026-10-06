@@ -548,7 +548,7 @@ namespace :integrations do
     clone_from_git("ruby/integration", "appsignal-ruby")
     # Clone Elixir
     FileUtils.mkdir_p("elixir/integration")
-    clone_from_git("elixir/integration/appsignal-elixir", "appsignal-elixir")
+    clone_from_git("elixir/integration/appsignal-elixir", "appsignal-elixir", branch: "develop")
     # Clone Node.js
     clone_from_git("nodejs/integration", "appsignal-nodejs")
     # Clone JavaScript
