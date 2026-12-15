@@ -588,12 +588,12 @@ namespace :ci do
   end
 
   # Prints the languages to test as a GitHub Actions output. A
-  # `[ci-languages: elixir, python]` tag in `PR_BODY` limits them to the
-  # listed languages.
+  # `[ci-languages: elixir, python]` tag at the start of a line in `PR_BODY`
+  # limits them to the listed languages.
   desc "Print the languages to test in CI"
   task :languages do
     languages = ci_jobs.keys
-    tag = ENV.fetch("PR_BODY", "")[/\[ci-languages:([^\]]*)\]/i, 1]
+    tag = ENV.fetch("PR_BODY", "")[/^\[ci-languages:([^\]]*)\]/i, 1]
     if tag
       selected = tag.downcase.split(/[\s,]+/).reject(&:empty?)
       abort "No languages listed in [ci-languages: ...]" if selected.empty?

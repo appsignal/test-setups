@@ -845,8 +845,8 @@ The CI workflow in `.github/workflows/ci.yml` is generated from
 `support/ci/workflow.yml`. Run `rake ci:generate` after adding or removing a
 test setup, and commit the result.
 
-To only test some languages on a pull request, add a tag like this to the
-pull request description:
+To only test some languages on a pull request, add a tag like this on its own line in
+the pull request description:
 
 ```
 [ci-languages: elixir, python]

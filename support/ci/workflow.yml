@@ -47,7 +47,8 @@ jobs:
         run: rake ci:validate
 
   # Pull requests can limit which languages are tested with a tag like
-  # `[ci-languages: elixir, python]` in the pull request description. Other
+  # `[ci-languages: elixir, python]` on its own line in the pull request
+  # description. Other
   # events always test every language, so merges to main run everything.
   # The description is fetched, rather than read from the event, so re-running
   # a workflow uses an edited selection.
