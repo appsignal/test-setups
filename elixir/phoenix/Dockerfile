@@ -1,7 +1,7 @@
-FROM elixir:1.15.8
+FROM elixir:1.17.3-otp-27
 
 # Update this if the docker image changes
-ENV REFRESHED_AT=2026-09-10
+ENV REFRESHED_AT=2026-12-15
 ENV NODE_MAJOR=18
 
 RUN apt-get update && \
