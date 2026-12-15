@@ -58,6 +58,8 @@ jobs:
         include:
         - app: elixir/alpine-release
           mode: default
+        - app: elixir/broadway
+          mode: default
         - app: elixir/phoenix
           mode: default
         - app: elixir/phoenix-ash
