@@ -19,6 +19,7 @@ concurrency:
 env:
   CACHE_VERSION: v1
   RUNNING_IN_CI: true
+  BUILDX_BAKE_ENTITLEMENTS_FS: 0
 jobs:
   validate-ci:
     name: Validate the generated CI workflow

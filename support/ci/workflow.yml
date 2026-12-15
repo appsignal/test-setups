@@ -23,6 +23,10 @@ concurrency:
 env:
   CACHE_VERSION: v1
   RUNNING_IN_CI: true
+  # Allow builds to read Dockerfiles outside the build context, like the
+  # shared `javascript/Dockerfile`. Compose builds with Bake, which
+  # otherwise refuses this without a TTY to grant it.
+  BUILDX_BAKE_ENTITLEMENTS_FS: 0
 
 jobs:
   validate-ci:
