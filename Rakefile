@@ -1,5 +1,6 @@
 require 'erb'
 require 'fileutils'
+require 'json'
 require 'yaml'
 
 LANGUAGES = %w(elixir go java javascript nodejs php python ruby standalone vector)
@@ -202,6 +203,7 @@ def ci_workflow
   template = workflow["jobs"].delete("test-job")
   ci_jobs.each do |language, entries|
     job = Marshal.load(Marshal.dump(template))
+    job["if"] = "contains(fromJSON(needs.select-languages.outputs.languages), '#{language}')"
     job["strategy"]["matrix"] = {
       "include" => entries.map { |app, mode| { "app" => app, "mode" => mode } }
     }
@@ -583,6 +585,28 @@ namespace :ci do
       puts "#{CI_WORKFLOW_FILE} is out of date. Run `rake ci:generate` and commit the result."
       exit 1
     end
+  end
+
+  # Prints the languages to test as a GitHub Actions output. A
+  # `[ci-languages: elixir, python]` tag at the start of a line in `PR_BODY`
+  # limits them to the listed languages.
+  desc "Print the languages to test in CI"
+  task :languages do
+    languages = ci_jobs.keys
+    tag = ENV.fetch("PR_BODY", "")[/^\[ci-languages:([^\]]*)\]/i, 1]
+    if tag
+      selected = tag.downcase.split(/[\s,]+/).reject(&:empty?)
+      abort "No languages listed in [ci-languages: ...]" if selected.empty?
+      unknown = selected - languages
+      if unknown.any?
+        abort "Unknown languages in [ci-languages: ...]: #{unknown.join(", ")}. " \
+          "Known languages: #{languages.join(", ")}"
+      end
+      languages = selected
+    end
+
+    $stderr.puts "Testing languages: #{languages.join(", ")}"
+    puts "languages=#{JSON.generate(languages)}"
   end
 end
 

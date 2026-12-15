@@ -55,6 +55,12 @@ defmodule BroadwayExample.Router do
     send_resp(conn, 200, "<h1>Topology</h1><pre>#{topology}</pre><a href=\"/\">Back</a>")
   end
 
+  get "/slow" do
+    :timer.sleep(3000)
+
+    send_resp(conn, 200, "Welp, that took forever!")
+  end
+
   get "/error" do
     raise "Whoops! Raised in #{conn.request_path}"
   end
@@ -112,6 +118,7 @@ defmodule BroadwayExample.Router do
       <h2>Other</h2>
       <ul>
         <li><a href="/topology">GET /topology</a> &mdash; the running Broadway topology</li>
+        <li><a href="/slow">GET /slow</a> &mdash; a request that takes 3 seconds</li>
         <li><a href="/error">GET /error</a> &mdash; raise in the web request</li>
       </ul>
     </body>

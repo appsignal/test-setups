@@ -839,6 +839,23 @@ the generated skeleton app. Make sure to map the port to localhost to
 `4001`. If you want to run tasks such as generators do that from within
 the Docker setup by using the `app:bash` task.
 
+## CI
+
+The CI workflow in `.github/workflows/ci.yml` is generated from
+`support/ci/workflow.yml`. Run `rake ci:generate` after adding or removing a
+test setup, and commit the result.
+
+To only test some languages on a pull request, add a tag like this on its own line in
+the pull request description:
+
+```
+[ci-languages: elixir, python]
+```
+
+The jobs for other languages are skipped. Pushes to `main` and scheduled runs
+always test every language. Editing the description doesn't start a new run:
+push a commit or re-run the workflow.
+
 ## Processmon
 
 The test setups use a tool called `processmon` to reload their primary running

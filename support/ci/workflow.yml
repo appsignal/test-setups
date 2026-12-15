@@ -23,6 +23,10 @@ concurrency:
 env:
   CACHE_VERSION: v1
   RUNNING_IN_CI: true
+  # Allow builds to read Dockerfiles outside the build context, like the
+  # shared `javascript/Dockerfile`. Compose builds with Bake, which
+  # otherwise refuses this without a TTY to grant it.
+  BUILDX_BAKE_ENTITLEMENTS_FS: 0
 
 jobs:
   validate-ci:
@@ -41,6 +45,33 @@ jobs:
 
       - name: Validate CI workflow
         run: rake ci:validate
+
+  # Pull requests can limit which languages are tested with a tag like
+  # `[ci-languages: elixir, python]` on its own line in the pull request
+  # description. Other
+  # events always test every language, so merges to main run everything.
+  # The description is fetched, rather than read from the event, so re-running
+  # a workflow uses an edited selection.
+  select-languages:
+    name: Select languages to test
+    runs-on: ubuntu-22.04
+    outputs:
+      languages: ${{ steps.select.outputs.languages }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select languages
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          if [ -n "$PR_URL" ]; then
+            PR_BODY="$(gh pr view "$PR_URL" --json body --jq .body)"
+            export PR_BODY
+          fi
+          rake ci:languages >> "$GITHUB_OUTPUT"
 
   build-processmon:
     name: Build processmon
@@ -62,7 +93,8 @@ jobs:
 
   test-job:
     runs-on: ubuntu-22.04
-    needs: build-processmon
+    needs: [build-processmon, select-languages]
+    if: "" # Filled in by `rake ci:generate`
     timeout-minutes: 10
     strategy:
       fail-fast: false
