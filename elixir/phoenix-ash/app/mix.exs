@@ -61,9 +61,7 @@ defmodule AshExample.MixProject do
       {:ash_phoenix, "~> 2.0"},
       {:ash_appsignal, "~> 0.1.2"},
       {:appsignal, path: "#{integration_path()}/appsignal-elixir", override: true},
-      {:appsignal_plug, path: "#{integration_path()}/appsignal-elixir-plug", override: true},
-      {:appsignal_phoenix,
-       path: "#{integration_path()}/appsignal-elixir-phoenix", override: true}
+      {:appsignal_opentelemetry, path: "#{integration_path()}/appsignal-elixir/packages/opentelemetry"}
     ]
   end
 

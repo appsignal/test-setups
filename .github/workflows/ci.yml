@@ -82,21 +82,35 @@ jobs:
         - app: elixir/alpine-release
           mode: default
         - app: elixir/broadway
-          mode: default
+          mode: agent
+        - app: elixir/broadway
+          mode: collector
         - app: elixir/phoenix
-          mode: default
+          mode: agent
+        - app: elixir/phoenix
+          mode: collector
         - app: elixir/phoenix-ash
-          mode: default
+          mode: agent
+        - app: elixir/phoenix-ash
+          mode: collector
         - app: elixir/phoenix-oban
-          mode: default
+          mode: agent
+        - app: elixir/phoenix-oban
+          mode: collector
         - app: elixir/phoenix-opentelemetry
           mode: default
         - app: elixir/plug
-          mode: default
+          mode: agent
+        - app: elixir/plug
+          mode: collector
         - app: elixir/plug-ecto
-          mode: default
+          mode: agent
+        - app: elixir/plug-ecto
+          mode: collector
         - app: elixir/plug-oban
-          mode: default
+          mode: agent
+        - app: elixir/plug-oban
+          mode: collector
     steps:
     - name: Checkout
       uses: actions/checkout@v4

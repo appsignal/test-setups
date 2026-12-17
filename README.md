@@ -261,6 +261,13 @@ AppSignal collector over OpenTelemetry. Pass `mode=collector` to any command.
 The setups that support collector mode:
 
 ```
+rake app=elixir/broadway mode=collector app:up
+rake app=elixir/phoenix mode=collector app:up
+rake app=elixir/phoenix-ash mode=collector app:up
+rake app=elixir/phoenix-oban mode=collector app:up
+rake app=elixir/plug mode=collector app:up
+rake app=elixir/plug-ecto mode=collector app:up
+rake app=elixir/plug-oban mode=collector app:up
 rake app=python/django4-asgi mode=collector app:up
 rake app=python/django4-celery mode=collector app:up
 rake app=python/django4-wsgi mode=collector app:up

@@ -17,7 +17,6 @@ services:
       - "4001:4001"
     environment:
       - PORT=4001
-      - APPSIGNAL_APP_NAME=elixir-plug-ecto
     env_file:
       - postgres.env
       - ../../appsignal.env

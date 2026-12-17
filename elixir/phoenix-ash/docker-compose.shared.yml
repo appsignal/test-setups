@@ -12,14 +12,13 @@ services:
     #   - 5432
   app:
     build: .
-    image: elixir/phoenix-oban
+    image: elixir/phoenix
     depends_on:
       - postgres
     ports:
       - "4001:4001"
     environment:
       - PORT=4001
-      - APPSIGNAL_APP_NAME=elixir-phoenix-oban
       - INTEGRATION_PATH=/integration
     env_file:
       - postgres.env
@@ -36,5 +35,5 @@ services:
     depends_on:
       - app
     environment:
-      - APP_NAME=elixir/phoenix-oban
+      - APP_NAME=elixir/phoenix-ash
       - APP_URL=http://app:4001
