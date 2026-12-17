@@ -27,7 +27,8 @@ defmodule PlugExample.MixProject do
   defp deps do
     [
       {:plug_cowboy, "~> 2.0"},
-      {:appsignal, path: "#{integration_path()}/appsignal-elixir"}
+      {:appsignal, path: "#{integration_path()}/appsignal-elixir"},
+      {:appsignal_opentelemetry, path: "#{integration_path()}/appsignal-elixir/packages/opentelemetry"}
     ]
   end
 end

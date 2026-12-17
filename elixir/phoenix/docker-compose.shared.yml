@@ -4,15 +4,24 @@ include:
   - path: ../../support/bot/docker-compose.yml
 
 services:
+  postgres:
+    image: postgres
+    env_file:
+      - postgres.env
+    # ports:
+    #   - 5432
   app:
     build: .
-    image: elixir/plug
+    image: elixir/phoenix
+    depends_on:
+      - postgres
     ports:
       - "4001:4001"
     environment:
       - PORT=4001
-      - APPSIGNAL_APP_NAME=elixir-plug
+      - INTEGRATION_PATH=/integration
     env_file:
+      - postgres.env
       - ../../appsignal.env
       - ../../appsignal_key.env
     volumes:
@@ -26,5 +35,5 @@ services:
     depends_on:
       - app
     environment:
-      - APP_NAME=elixir/plug
+      - APP_NAME=elixir/phoenix
       - APP_URL=http://app:4001

@@ -36,6 +36,7 @@ defmodule TestApp.MixProject do
       {:phoenix_ecto, "~> 4.4"},
       {:oban, "~> 2.17"},
       {:appsignal, path: "#{integration_path()}/appsignal-elixir"},
+      {:appsignal_opentelemetry, path: "#{integration_path()}/appsignal-elixir/packages/opentelemetry"},
       {:ecto_sql, "~> 3.10"},
       {:postgrex, ">= 0.0.0"},
       {:phoenix_html, "~> 4.0"},

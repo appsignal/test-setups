@@ -63,6 +63,7 @@ defmodule Example.MixProject do
       {:dns_cluster, "~> 0.1.1"},
       {:bandit, "~> 1.2"},
       {:appsignal, path: "#{integration_path()}/appsignal-elixir"},
+      {:appsignal_opentelemetry, path: "#{integration_path()}/appsignal-elixir/packages/opentelemetry"},
       {:absinthe_plug, "~> 1.5"},
       {:dialyxir, "~> 1.3", only: [:dev], runtime: false},
       {:httpoison, "~> 3.0"}

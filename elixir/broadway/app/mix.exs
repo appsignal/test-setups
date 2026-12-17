@@ -29,7 +29,8 @@ defmodule BroadwayExample.MixProject do
       {:broadway, "~> 1.3.0"},
       {:plug_cowboy, "~> 2.7"},
       {:jason, "~> 1.4"},
-      {:appsignal, path: "#{integration_path()}/appsignal-elixir"}
+      {:appsignal, path: "#{integration_path()}/appsignal-elixir"},
+      {:appsignal_opentelemetry, path: "#{integration_path()}/appsignal-elixir/packages/opentelemetry"}
     ]
   end
 end
